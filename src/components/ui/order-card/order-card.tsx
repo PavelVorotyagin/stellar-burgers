@@ -16,12 +16,13 @@ export const OrderCardUI = memo(function OrderCardUI({
   maxIngredients,
   locationState,
 }: OrderCardUIProps): React.JSX.Element {
+  const isProfileOrder = locationState.background.pathname === '/profile/orders';
   return (
     <Link
       to={orderInfo.number.toString()}
       relative="path"
       state={locationState}
-      className={clsx('p-6 mb-4 mr-2', styles.order)}
+      className={clsx('p-6 mr-2', isProfileOrder ? 'mb-6' : 'mb-4', styles.order)}
     >
       <div className={styles.order_info}>
         <span className="text text_type_digits-default">
@@ -34,14 +35,12 @@ export const OrderCardUI = memo(function OrderCardUI({
       <h4 className={clsx('pt-6 text text_type_main-medium', styles.order_name)}>
         {orderInfo.name}
       </h4>
-      {locationState.background.pathname === '/profile/orders' && (
-        <OrderStatus status={orderInfo.status} />
-      )}
+      {isProfileOrder && <OrderStatus status={orderInfo.status} />}
       <div className={clsx('pt-6', styles.order_content)}>
         <ul className={styles.ingredients}>
           {orderInfo.ingredientsToShow.map((ingredient, index) => {
             const zIndex = maxIngredients - index;
-            const right = 20 * index;
+            const right = 16 * index;
             return (
               <li
                 className={styles.img_wrap}

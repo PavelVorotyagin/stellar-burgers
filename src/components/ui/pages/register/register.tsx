@@ -21,10 +21,10 @@ export const RegisterUI = ({
   setUserName,
 }: RegisterUIProps): React.JSX.Element => (
   <main className={styles.container}>
-    <div className={clsx('pt-6', styles.wrapCenter)}>
+    <div className={styles.wrapCenter}>
       <h3 className="pb-6 text text_type_main-medium">Регистрация</h3>
       <form
-        className={clsx('pb-15', styles.form)}
+        className={clsx('pb-20', styles.form)}
         name="register"
         onSubmit={handleSubmit}
       >
@@ -60,7 +60,7 @@ export const RegisterUI = ({
               name="password"
             />
           </div>
-          <div className={clsx('pb-6', styles.button)}>
+          <div className={styles.button}>
             <Button type="primary" size="medium" htmlType="submit">
               Зарегистрироваться
             </Button>
@@ -72,7 +72,7 @@ export const RegisterUI = ({
           )}
         </>
       </form>
-      <div className={clsx(styles.question, 'text text_type_main-default pb-6')}>
+      <div className={clsx(styles.question, 'text text_type_main-default')}>
         Уже зарегистрированы?
         <Link to="/login" className={clsx('pl-2', styles.link)}>
           Войти

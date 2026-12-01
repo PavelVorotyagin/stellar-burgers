@@ -1,7 +1,10 @@
 .burger_ingredients {
   display: flex;
+  flex-shrink: 0;
   flex-direction: column;
+  width: 600px;
   max-width: 600px;
+  min-height: 0;
   color: #f2f2f3;
   font-family: 'Jet Brains Mono', serif;
 }
@@ -11,7 +14,10 @@ p {
 }
 
 .content {
+  flex: 1;
+  min-height: 0;
   overflow-y: scroll;
+  scrollbar-gutter: stable;
 }
 
 .menu {

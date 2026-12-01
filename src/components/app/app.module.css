@@ -1,9 +1,15 @@
 .app {
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
   height: 100vh;
+  padding-top: 20px;
   color: #f2f2f3;
   background-color: #131316;
+}
+
+.constructorPage {
+  padding-top: 40px;
 }
 
 ::-webkit-scrollbar {
@@ -20,9 +26,22 @@
 }
 
 .detailPageWrap {
-  margin: 120px auto;
+  margin: 80px auto;
 }
 
 .detailHeader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 64px;
+  text-align: center;
+}
+
+.orderPageWrap {
+  margin: 122px auto;
+}
+
+.orderPageHeader {
+  line-height: 24px;
   text-align: center;
 }

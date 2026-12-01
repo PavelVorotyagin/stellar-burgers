@@ -12,15 +12,22 @@ import styles from './order-info.module.css';
 
 export const OrderInfoUI = memo(function OrderInfoUI({
   orderInfo,
+  isModal = false,
 }: OrderInfoUIProps): React.JSX.Element {
   return (
-    <div className={styles.wrap}>
-      <h3 className={clsx('text text_type_main-medium  pb-3 pt-10', styles.header)}>
+    <div className={clsx(styles.wrap, { [styles.page]: !isModal })}>
+      <h3
+        className={clsx(
+          'text text_type_main-medium',
+          isModal ? 'pt-5' : 'pt-10',
+          styles.header
+        )}
+      >
         {orderInfo.name}
       </h3>
       <OrderStatus status={orderInfo.status} />
       <p className={'text text_type_main-medium pt-15 pb-6'}>Состав:</p>
-      <ul className={clsx(styles.list, 'mb-8')}>
+      <ul className={clsx(styles.list, 'mb-10')}>
         {Object.values(orderInfo.ingredientsInfo).map((item, index) => (
           <li className={clsx('pb-4 pr-6', styles.item)} key={index}>
             <div className={styles.img_wrap}>

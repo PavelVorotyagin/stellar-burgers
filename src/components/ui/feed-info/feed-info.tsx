@@ -29,7 +29,7 @@ const HalfColumn = ({
   title,
   textColor,
 }: HalfColumnProps): React.JSX.Element => (
-  <div className={clsx('pr-6', styles.column)}>
+  <div className={styles.column}>
     <h3 className={clsx('text text_type_main-medium', styles.title)}>{title}:</h3>
     <ul className={clsx('pt-6', styles.list)}>
       {orders.map((item, index) => (

@@ -40,7 +40,12 @@ export const ProfileMenuUI = ({
     >
       Выход
     </button>
-    <p className="pt-20 text text_type_main-default text_color_inactive">
+    <p
+      className={clsx(
+        styles.description,
+        'pt-20 text text_type_main-default text_color_inactive'
+      )}
+    >
       {pathname === '/profile'
         ? 'В этом разделе вы можете изменить свои персональные данные'
         : 'В этом разделе вы можете просмотреть свою историю заказов'}

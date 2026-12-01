@@ -12,7 +12,11 @@ import { useDispatch, useSelector } from '@services/store';
 
 import type { TIngredient } from '@utils-types';
 
-export const OrderInfo = (): React.JSX.Element => {
+export const OrderInfo = ({
+  isModal = false,
+}: {
+  isModal?: boolean;
+}): React.JSX.Element => {
   const dispatch = useDispatch();
   const { number } = useParams();
   const orderNumber = Number(number);
@@ -75,5 +79,5 @@ export const OrderInfo = (): React.JSX.Element => {
     return <Preloader />;
   }
 
-  return <OrderInfoUI orderInfo={orderInfo} />;
+  return <OrderInfoUI orderInfo={orderInfo} isModal={isModal} />;
 };

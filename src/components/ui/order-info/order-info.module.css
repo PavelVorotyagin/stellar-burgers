@@ -7,8 +7,13 @@
   margin: 0;
 }
 
+.page > p:first-of-type {
+  padding-top: 12px;
+}
+
 .img_wrap {
   position: relative;
+  flex-shrink: 0;
   width: 64px;
   height: 64px;
   background: linear-gradient(63.18deg, #801ab3 0%, #4c4cff 100%);
@@ -42,14 +47,23 @@
 }
 
 .quantity {
+  flex-shrink: 0;
   margin-left: auto;
+  white-space: nowrap;
 }
 
 .list {
-  max-height: 320px;
+  height: 312px;
+  max-height: 312px;
+  margin-top: 0;
   padding: 0;
   overflow-y: auto;
+  scrollbar-gutter: stable;
   list-style: none;
+}
+
+.item:last-child {
+  padding-bottom: 0;
 }
 
 .list::-webkit-scrollbar {

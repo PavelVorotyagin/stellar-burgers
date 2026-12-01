@@ -37,7 +37,7 @@ export const BurgerConstructorUI = ({
         className={clsx(
           styles.noBuns,
           styles.noBunsTop,
-          'ml-8 mb-4 mr-5 text text_type_main-default'
+          'mb-4 mr-4 text text_type_main-default'
         )}
       >
         Выберите булки
@@ -56,9 +56,7 @@ export const BurgerConstructorUI = ({
           )
         )
       ) : (
-        <li
-          className={clsx(styles.noBuns, 'ml-8 mb-4 mr-5 text text_type_main-default')}
-        >
+        <li className={clsx(styles.noBuns, 'mr-4 text text_type_main-default')}>
           Выберите начинку
         </li>
       )}
@@ -78,18 +76,24 @@ export const BurgerConstructorUI = ({
         className={clsx(
           styles.noBuns,
           styles.noBunsBottom,
-          'ml-8 mb-4 mr-5 text text_type_main-default'
+          'mt-4 mr-4 text text_type_main-default'
         )}
       >
         Выберите булки
       </div>
     )}
-    <div className={clsx(styles.total, 'mt-10 mr-4')}>
+    <div className={clsx(styles.total, 'mr-4')}>
       <div className={clsx(styles.cost, 'mr-10')}>
         <p className={clsx('text', styles.text, 'mr-2')}>{price}</p>
         <CurrencyIcon type="primary" />
       </div>
-      <Button htmlType="button" type="primary" size="large" onClick={onOrderClick}>
+      <Button
+        htmlType="button"
+        type="primary"
+        size="large"
+        onClick={onOrderClick}
+        disabled={!constructorItems.bun || orderRequest}
+      >
         Оформить заказ
       </Button>
     </div>
@@ -107,7 +111,11 @@ export const BurgerConstructorUI = ({
     )}
 
     {orderModalData && (
-      <Modal onClose={closeOrderModal} title={orderRequest ? 'Оформляем заказ...' : ''}>
+      <Modal
+        onClose={closeOrderModal}
+        title={orderRequest ? 'Оформляем заказ...' : ''}
+        variant="confirmation"
+      >
         <OrderDetailsUI orderNumber={orderModalData.number} />
       </Modal>
     )}

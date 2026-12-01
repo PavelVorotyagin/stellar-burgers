@@ -2,6 +2,7 @@
   display: block;
   width: 100%;
   color: #8585ad;
+  line-height: 32px;
   text-decoration: none;
 }
 
@@ -11,7 +12,12 @@
 
 .button {
   display: block;
+  width: 100%;
+  padding-right: 0;
+  padding-left: 0;
   color: #8585ad;
+  line-height: 32px;
+  text-align: left;
   text-decoration: none;
   background-color: unset;
   border: none;
@@ -19,4 +25,8 @@
 
 .button:hover {
   cursor: pointer;
+}
+
+.description {
+  opacity: 0.4;
 }

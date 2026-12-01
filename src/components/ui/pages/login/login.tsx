@@ -19,9 +19,9 @@ export const LoginUI = ({
   setPassword,
 }: LoginUIProps): React.JSX.Element => (
   <main className={styles.container}>
-    <div className={clsx('pt-6', styles.wrapCenter)}>
+    <div className={styles.wrapCenter}>
       <h3 className="pb-6 text text_type_main-medium">Вход</h3>
-      <form className={clsx('pb-15', styles.form)} name="login" onSubmit={handleSubmit}>
+      <form className={clsx('pb-20', styles.form)} name="login" onSubmit={handleSubmit}>
         <>
           <div className="pb-6">
             <Input
@@ -42,7 +42,7 @@ export const LoginUI = ({
               name="password"
             />
           </div>
-          <div className={clsx('pb-6', styles.button)}>
+          <div className={styles.button}>
             <Button type="primary" size="medium" htmlType="submit">
               Войти
             </Button>
@@ -60,7 +60,7 @@ export const LoginUI = ({
           Зарегистрироваться
         </Link>
       </div>
-      <div className={clsx(styles.question, 'text text_type_main-default pb-6')}>
+      <div className={clsx(styles.question, 'text text_type_main-default')}>
         Забыли пароль?
         <Link to={'/forgot-password'} className={clsx('pl-2', styles.link)}>
           Восстановить пароль

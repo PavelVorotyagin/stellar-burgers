@@ -15,10 +15,10 @@ export const ProfileUI = ({
   handleInputChange,
 }: ProfileUIProps): React.JSX.Element => (
   <main className={styles.container}>
-    <div className={clsx('mt-30 mr-15', styles.menu)}>
+    <div className={clsx('mt-25 mr-15', styles.menu)}>
       <ProfileMenu />
     </div>
-    <form className={clsx('mt-30', styles.form)} onSubmit={handleSubmit}>
+    <form className={clsx('mt-25', styles.form)} onSubmit={handleSubmit}>
       <>
         <div className="pb-6">
           <Input

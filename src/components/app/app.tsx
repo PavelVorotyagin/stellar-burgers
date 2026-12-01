@@ -35,14 +35,14 @@ const OrderDetailsRoute = ({
   const title = '#' + (number ?? '').padStart(6, '0');
   if (modal) {
     return (
-      <Modal title={title} onClose={() => void navigate(-1)}>
-        <OrderInfo />
+      <Modal title={title} variant="order" onClose={() => void navigate(-1)}>
+        <OrderInfo isModal />
       </Modal>
     );
   }
   return (
-    <main className={styles.detailPageWrap}>
-      <h1 className={clsx(styles.detailHeader, 'text text_type_digits-default')}>
+    <main className={styles.orderPageWrap}>
+      <h1 className={clsx(styles.orderPageHeader, 'text text_type_digits-default')}>
         {title}
       </h1>
       <OrderInfo />
@@ -60,8 +60,10 @@ const App = (): React.JSX.Element => {
   const navigate = useNavigate();
   const state = location.state as TLocationState | null;
   const background = state?.background;
+  const pathname = (background ?? location).pathname;
+  const isConstructorPage = pathname === '/' || pathname.startsWith('/ingredients/');
   return (
-    <div className={styles.app}>
+    <div className={clsx(styles.app, { [styles.constructorPage]: isConstructorPage })}>
       <AppHeader />
       <Routes location={background ?? location}>
         <Route path="/" element={<ConstructorPage />} />

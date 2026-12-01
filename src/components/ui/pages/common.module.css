@@ -9,10 +9,10 @@
 .wrapCenter {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   width: 480px;
-  margin: auto;
+  margin: 180px auto 0;
 }
 
 .form {

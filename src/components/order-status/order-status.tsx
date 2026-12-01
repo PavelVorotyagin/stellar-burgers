@@ -5,7 +5,7 @@ import type { OrderStatusProps } from './type';
 const STATUS_TEXT: Record<string, string | undefined> = {
   pending: 'Готовится',
   done: 'Выполнен',
-  created: 'Создан',
+  created: 'Отменён',
 };
 
 const STATUS_COLOR: Record<string, string | undefined> = {

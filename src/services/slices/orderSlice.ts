@@ -1,8 +1,8 @@
 import { getOrderByNumberApi, orderBurgerApi } from '@api';
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { createSlice } from '@reduxjs/toolkit';
 
-import { fetchFeeds } from './feedSlice';
-import { fetchProfileOrders } from './profileOrdersSlice';
+import { createAppAsyncThunk } from '@services/create-app-async-thunk';
+
 import { logoutUser } from './userSlice';
 
 import type { TOrder } from '@utils-types';
@@ -26,21 +26,18 @@ const initialState: TOrderState = {
   requestId: null,
 };
 
-export const createOrder = createAsyncThunk(
+export const createOrder = createAppAsyncThunk(
   'order/create',
-  async (ingredients: string[], { dispatch }): Promise<TOrder> => {
+  async (ingredients: string[]): Promise<TOrder> => {
     const data = await orderBurgerApi(ingredients);
-    void dispatch(fetchFeeds());
-    void dispatch(fetchProfileOrders());
     return data.order;
   },
   {
-    condition: (_, { getState }): boolean =>
-      !(getState() as { order: TOrderState }).order.isCreating,
+    condition: (_, { getState }): boolean => !getState().order.isCreating,
   }
 );
 
-export const fetchOrder = createAsyncThunk(
+export const fetchOrder = createAppAsyncThunk(
   'order/fetch',
   async (number: number): Promise<TOrder> => {
     const data = await getOrderByNumberApi(number);

@@ -1,4 +1,3 @@
-import { Preloader } from '@ui';
 import { RegisterUI } from '@ui-pages';
 import { useEffect, useState } from 'react';
 
@@ -21,7 +20,6 @@ export const Register = (): React.JSX.Element => {
     event.preventDefault();
     if (!isLoading) void dispatch(registerUser({ name: userName, email, password }));
   };
-  if (isLoading) return <Preloader />;
   return (
     <RegisterUI
       errorText={error ?? ''}

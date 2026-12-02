@@ -1,5 +1,7 @@
 import { getFeedsApi } from '@api';
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { createSlice } from '@reduxjs/toolkit';
+
+import { createAppAsyncThunk } from '@services/create-app-async-thunk';
 
 import type { TFeedState, TOrdersData } from '@utils-types';
 
@@ -11,12 +13,11 @@ const initialState: TFeedState = {
   error: null,
 };
 
-export const fetchFeeds = createAsyncThunk(
+export const fetchFeeds = createAppAsyncThunk(
   'feed/fetch',
   async (): Promise<TOrdersData> => getFeedsApi(),
   {
-    condition: (_, { getState }): boolean =>
-      !(getState() as { feed: TFeedState }).feed.isLoading,
+    condition: (_, { getState }): boolean => !getState().feed.isLoading,
   }
 );
 

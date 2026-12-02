@@ -1,5 +1,7 @@
 import { getIngredientsApi } from '@api';
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { createSlice } from '@reduxjs/toolkit';
+
+import { createAppAsyncThunk } from '@services/create-app-async-thunk';
 
 import type { TIngredient } from '@utils-types';
 
@@ -11,12 +13,11 @@ type TIngredientsState = {
 
 const initialState: TIngredientsState = { items: [], isLoading: false, error: null };
 
-export const fetchIngredients = createAsyncThunk(
+export const fetchIngredients = createAppAsyncThunk(
   'ingredients/fetch',
   async (): Promise<TIngredient[]> => getIngredientsApi(),
   {
-    condition: (_, { getState }): boolean =>
-      !(getState() as { ingredients: TIngredientsState }).ingredients.isLoading,
+    condition: (_, { getState }): boolean => !getState().ingredients.isLoading,
   }
 );
 

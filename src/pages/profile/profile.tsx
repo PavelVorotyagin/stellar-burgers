@@ -1,4 +1,3 @@
-import { Preloader } from '@ui';
 import { ProfileUI } from '@ui-pages';
 import { useEffect, useState } from 'react';
 
@@ -47,7 +46,6 @@ export const Profile = (): React.JSX.Element => {
       [event.target.name]: event.target.value,
     }));
   };
-  if (isLoading) return <Preloader />;
   return (
     <ProfileUI
       formValue={formValue}

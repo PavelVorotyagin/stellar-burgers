@@ -1,4 +1,3 @@
-import { Preloader } from '@ui';
 import { ForgotPasswordUI } from '@ui-pages';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -25,7 +24,6 @@ export const ForgotPassword = (): React.JSX.Element => {
         void navigate('/reset-password', { replace: true });
     });
   };
-  if (isLoading) return <Preloader />;
   return (
     <ForgotPasswordUI
       errorText={error ?? undefined}

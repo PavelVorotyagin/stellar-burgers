@@ -1,4 +1,3 @@
-import { Preloader } from '@ui';
 import { LoginUI } from '@ui-pages';
 import { useEffect, useState } from 'react';
 
@@ -20,7 +19,6 @@ export const Login = (): React.JSX.Element => {
     event.preventDefault();
     if (!isLoading) void dispatch(loginUser({ email, password }));
   };
-  if (isLoading) return <Preloader />;
   return (
     <LoginUI
       errorText={error ?? ''}

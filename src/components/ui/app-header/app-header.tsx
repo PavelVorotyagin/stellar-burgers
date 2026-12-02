@@ -5,14 +5,16 @@ import {
   ProfileIcon,
 } from '@krgaa/react-developer-burger-ui-components';
 import { clsx } from 'clsx';
-import { Link, NavLink, useMatch } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 
 import type { TAppHeaderUIProps } from './type';
 
 import styles from './app-header.module.css';
 
-export const AppHeaderUI = ({ userName }: TAppHeaderUIProps): React.JSX.Element => {
-  const isIngredientPage = !!useMatch('/ingredients/:id');
+export const AppHeaderUI = ({
+  userName,
+  isIngredientPage = false,
+}: TAppHeaderUIProps): React.JSX.Element => {
   return (
     <header className={styles.header}>
       <nav className={clsx(styles.menu, 'p-4')}>

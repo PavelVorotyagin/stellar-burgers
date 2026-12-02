@@ -5,18 +5,31 @@ import type { TIngredient, TOrder, TUser } from './types';
 const URL = process.env.BURGER_API_URL;
 
 const checkResponse = <T>(res: Response): Promise<T> =>
-  res.ok ? res.json() : res.json().then((err) => Promise.reject(toApiError(err)));
+  res.ok
+    ? res.json()
+    : res.json().then((err) => Promise.reject(toApiError(err, res.status)));
 
 type TServerResponse<T = unknown> = {
   success: boolean;
 } & T;
+
+export class ApiError extends Error {
+  readonly status: number | undefined;
+
+  constructor(message: string, payload: unknown, status?: number) {
+    super(message, { cause: payload });
+    this.name = 'ApiError';
+    this.status = status;
+  }
+}
 
 /**
  * The API signals failure with a JSON payload rather than an HTTP error, so the
  * payload is wrapped in a real Error before rejecting. The original body is
  * kept in `cause` for debugging.
  */
-const toApiError = (payload: unknown): Error => {
+const toApiError = (payload: unknown, status?: number): Error => {
+  if (payload instanceof Error) return payload;
   const message =
     typeof payload === 'object' &&
     payload !== null &&
@@ -25,7 +38,7 @@ const toApiError = (payload: unknown): Error => {
       ? (payload as { message: string }).message
       : 'Не удалось выполнить запрос к серверу';
 
-  return new Error(message, { cause: payload });
+  return new ApiError(message, payload, status);
 };
 
 type TRefreshResponse = TServerResponse<{
@@ -46,7 +59,7 @@ export const refreshToken = (): Promise<TRefreshResponse> =>
     .then((res) => checkResponse<TRefreshResponse>(res))
     .then((refreshData) => {
       if (!refreshData.success) {
-        return Promise.reject(toApiError(refreshData));
+        return Promise.reject(toApiError(refreshData, 401));
       }
       localStorage.setItem('refreshToken', refreshData.refreshToken);
       setCookie('accessToken', refreshData.accessToken);

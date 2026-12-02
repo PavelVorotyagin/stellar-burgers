@@ -1,4 +1,5 @@
 import {
+  ApiError,
   forgotPasswordApi,
   getUserApi,
   loginUserApi,
@@ -8,14 +9,9 @@ import {
   resetPasswordApi,
   updateUserApi,
 } from '@api';
-import {
-  createAsyncThunk,
-  createSlice,
-  isFulfilled,
-  isPending,
-  isRejected,
-} from '@reduxjs/toolkit';
+import { createSlice, isFulfilled, isPending, isRejected } from '@reduxjs/toolkit';
 
+import { createAppAsyncThunk } from '@services/create-app-async-thunk';
 import { deleteCookie, getCookie, setCookie } from '@utils/cookie';
 
 import type { TLoginData, TRegisterData } from '@api';
@@ -52,7 +48,7 @@ const clearAuthData = (): void => {
   localStorage.removeItem('refreshToken');
 };
 
-export const checkAuth = createAsyncThunk(
+export const checkAuth = createAppAsyncThunk(
   'user/checkAuth',
   async (): Promise<TUser | null> => {
     if (!getCookie('accessToken') && !localStorage.getItem('refreshToken')) return null;
@@ -60,44 +56,46 @@ export const checkAuth = createAsyncThunk(
       if (!getCookie('accessToken')) await refreshToken();
       const data = await getUserApi();
       return data.user;
-    } catch {
-      clearAuthData();
-      return null;
+    } catch (error) {
+      if (error instanceof ApiError && (error.status === 401 || error.status === 403)) {
+        clearAuthData();
+        return null;
+      }
+      throw error;
     }
   },
   {
-    condition: (_, { getState }): boolean =>
-      !(getState() as { user: TUserState }).user.isChecking,
+    condition: (_, { getState }): boolean => !getState().user.isChecking,
   }
 );
 
-export const loginUser = createAsyncThunk(
+export const loginUser = createAppAsyncThunk(
   'user/login',
   async (data: TLoginData): Promise<TUser> => saveAuthData(await loginUserApi(data))
 );
-export const registerUser = createAsyncThunk(
+export const registerUser = createAppAsyncThunk(
   'user/register',
   async (data: TRegisterData): Promise<TUser> =>
     saveAuthData(await registerUserApi(data))
 );
-export const updateUser = createAsyncThunk(
+export const updateUser = createAppAsyncThunk(
   'user/update',
   async (data: Partial<TRegisterData>): Promise<TUser> =>
     (await updateUserApi(data)).user
 );
-export const logoutUser = createAsyncThunk('user/logout', async (): Promise<void> => {
+export const logoutUser = createAppAsyncThunk('user/logout', async (): Promise<void> => {
   const data = await logoutApi();
   if (!data.success) throw new Error('Не удалось выйти из аккаунта');
   clearAuthData();
 });
-export const forgotPassword = createAsyncThunk(
+export const forgotPassword = createAppAsyncThunk(
   'user/forgotPassword',
   async (email: string): Promise<void> => {
     await forgotPasswordApi({ email });
     localStorage.setItem('resetPassword', 'true');
   }
 );
-export const resetPassword = createAsyncThunk(
+export const resetPassword = createAppAsyncThunk(
   'user/resetPassword',
   async (data: { password: string; token: string }): Promise<void> => {
     await resetPasswordApi(data);

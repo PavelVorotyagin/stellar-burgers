@@ -1,5 +1,7 @@
 import { getOrdersApi } from '@api';
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { createSlice } from '@reduxjs/toolkit';
+
+import { createAppAsyncThunk } from '@services/create-app-async-thunk';
 
 import { logoutUser } from './userSlice';
 
@@ -18,12 +20,11 @@ const initialState: TProfileOrdersState = {
   requestId: null,
 };
 
-export const fetchProfileOrders = createAsyncThunk(
+export const fetchProfileOrders = createAppAsyncThunk(
   'profileOrders/fetch',
   async (): Promise<TOrder[]> => getOrdersApi(),
   {
-    condition: (_, { getState }): boolean =>
-      !(getState() as { profileOrders: TProfileOrdersState }).profileOrders.isLoading,
+    condition: (_, { getState }): boolean => !getState().profileOrders.isLoading,
   }
 );
 

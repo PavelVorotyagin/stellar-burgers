@@ -10,16 +10,18 @@ import {
   Register,
   ResetPassword,
 } from '@pages';
+import { Preloader } from '@ui';
 import { clsx } from 'clsx';
 import { useEffect } from 'react';
 import { Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 
 import { ProtectedRoute } from '@components/protected-route/protected-route';
+import { selectIngredientsState } from '@services/selectors';
 import { fetchIngredients } from '@services/slices/ingredientsSlice';
 import { checkAuth } from '@services/slices/userSlice';
-import { useDispatch } from '@services/store';
+import { useDispatch, useSelector } from '@services/store';
 
-import type { TLocationState } from './type';
+import type { AppContentProps, TLocationState } from './type';
 
 import '../../index.css';
 
@@ -52,12 +54,12 @@ const OrderDetailsRoute = ({
 
 const App = (): React.JSX.Element => {
   const dispatch = useDispatch();
+  const { items: ingredients, isLoading, error } = useSelector(selectIngredientsState);
   useEffect(() => {
     void dispatch(fetchIngredients());
     void dispatch(checkAuth());
   }, [dispatch]);
   const location = useLocation();
-  const navigate = useNavigate();
   const state = location.state as TLocationState | null;
   const background = state?.background;
   const pathname = (background ?? location).pathname;
@@ -65,6 +67,47 @@ const App = (): React.JSX.Element => {
   return (
     <div className={clsx(styles.app, { [styles.constructorPage]: isConstructorPage })}>
       <AppHeader />
+      <AppContent ingredients={ingredients} isLoading={isLoading} error={error} />
+    </div>
+  );
+};
+
+export default App;
+
+const AppContent = ({
+  ingredients,
+  isLoading,
+  error,
+}: AppContentProps): React.JSX.Element => {
+  if (isLoading) {
+    return <Preloader />;
+  }
+
+  if (error) {
+    return (
+      <p role="alert" className={`${styles.message} text text_type_main-medium`}>
+        Не удалось загрузить ингредиенты: {error}
+      </p>
+    );
+  }
+
+  if (!ingredients.length) {
+    return (
+      <p className={`${styles.message} text text_type_main-medium`}>Нет ингредиентов</p>
+    );
+  }
+
+  return <RouteComponent />;
+};
+
+const RouteComponent = (): React.JSX.Element => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const state = location.state as TLocationState | null;
+  const background = state?.background;
+
+  return (
+    <>
       <Routes location={background ?? location}>
         <Route path="/" element={<ConstructorPage />} />
         <Route path="/feed" element={<Feed />} />
@@ -159,8 +202,6 @@ const App = (): React.JSX.Element => {
           />
         </Routes>
       )}
-    </div>
+    </>
   );
 };
-
-export default App;

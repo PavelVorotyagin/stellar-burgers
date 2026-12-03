@@ -24,7 +24,11 @@
 }
 
 .columnOrders {
-  width: 608px;
+  width: 600px;
+}
+
+.titleBox > h1 {
+  line-height: 40px;
 }
 
 .columnInfo {

@@ -1,4 +1,6 @@
 .header {
+  flex-shrink: 0;
+  margin: 0 40px;
   background-color: var(--background);
 }
 

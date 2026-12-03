@@ -8,6 +8,7 @@ const modalRoot = document.getElementById('modals');
 
 export const Modal = memo(function Modal({
   title,
+  variant,
   onClose,
   children,
 }: TModalProps): React.JSX.Element {
@@ -23,7 +24,7 @@ export const Modal = memo(function Modal({
   }, [onClose]);
 
   return ReactDOM.createPortal(
-    <ModalUI title={title} onClose={onClose}>
+    <ModalUI title={title} variant={variant} onClose={onClose}>
       {children}
     </ModalUI>,
     modalRoot as HTMLDivElement

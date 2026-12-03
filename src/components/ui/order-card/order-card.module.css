@@ -36,19 +36,18 @@
 
 .img_wrap {
   position: relative;
-  width: 62px;
-  height: 62px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 64px;
+  height: 64px;
   margin: 0;
   padding: 0;
   list-style: none;
-  background-color: #1c1c21;
-  border: #801ab3 solid 2px;
+  background:
+    linear-gradient(#1c1c21, #1c1c21) padding-box,
+    linear-gradient(63.18deg, #801ab3, #4c4cff) border-box;
+  border: 2px solid transparent;
   border-radius: 50%;
-}
-
-.img_wrap:nth-child(n + 2) {
-  position: relative;
-  right: 25px;
 }
 
 .img {

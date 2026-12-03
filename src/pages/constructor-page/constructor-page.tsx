@@ -1,15 +1,18 @@
-import { BurgerIngredients, BurgerConstructor } from '@components';
+import { BurgerConstructor, BurgerIngredients } from '@components';
+import { clsx } from 'clsx';
 
 import styles from './constructor-page.module.css';
 
-export const ConstructorPage = (): React.JSX.Element => (
-  <main className={styles.containerMain}>
-    <h1 className={`${styles.title} text text_type_main-large mt-10 mb-5 pl-5`}>
-      Соберите бургер
-    </h1>
-    <div className={`${styles.main} pl-5 pr-5`}>
-      <BurgerIngredients />
-      <BurgerConstructor />
-    </div>
-  </main>
-);
+export const ConstructorPage = (): React.JSX.Element => {
+  return (
+    <main className={styles.containerMain}>
+      <h1 className={clsx(styles.title, 'text text_type_main-large mt-10 mb-5')}>
+        Соберите бургер
+      </h1>
+      <div className={styles.main}>
+        <BurgerIngredients />
+        <BurgerConstructor />
+      </div>
+    </main>
+  );
+};

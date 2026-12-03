@@ -3,6 +3,8 @@
   top: 50%;
   left: 50%;
   z-index: 9999;
+  box-sizing: border-box;
+  width: 720px;
   margin: auto;
   padding: 40px 40px 60px;
   background-color: var(--background);
@@ -13,6 +15,14 @@
     0 4px 8px rgb(0 0 0 / 4%),
     0 0 1px rgb(0 0 0 / 4%);
   transform: translate(-50%, -50%);
+}
+
+.order {
+  padding-bottom: 40px;
+}
+
+.confirmation {
+  padding-bottom: 120px;
 }
 
 .header {

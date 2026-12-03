@@ -5,6 +5,7 @@ import {
   CurrencyIcon,
 } from '@krgaa/react-developer-burger-ui-components';
 import { Preloader, OrderDetailsUI } from '@ui';
+import { clsx } from 'clsx';
 
 import type { BurgerConstructorUIProps } from './type';
 import type { TConstructorIngredient } from '@utils-types';
@@ -18,10 +19,11 @@ export const BurgerConstructorUI = ({
   orderModalData,
   onOrderClick,
   closeOrderModal,
+  error,
 }: BurgerConstructorUIProps): React.JSX.Element => (
   <section className={styles.burger_constructor}>
     {constructorItems.bun ? (
-      <div className={`${styles.element} mb-4 mr-4`}>
+      <div className={clsx(styles.element, 'mb-4 mr-4')}>
         <ConstructorElement
           type="top"
           isLocked
@@ -32,7 +34,11 @@ export const BurgerConstructorUI = ({
       </div>
     ) : (
       <div
-        className={`${styles.noBuns} ${styles.noBunsTop} ml-8 mb-4 mr-5 text text_type_main-default`}
+        className={clsx(
+          styles.noBuns,
+          styles.noBunsTop,
+          'mb-4 mr-4 text text_type_main-default'
+        )}
       >
         Выберите булки
       </div>
@@ -50,13 +56,13 @@ export const BurgerConstructorUI = ({
           )
         )
       ) : (
-        <li className={`${styles.noBuns} ml-8 mb-4 mr-5 text text_type_main-default`}>
+        <li className={clsx(styles.noBuns, 'mr-4 text text_type_main-default')}>
           Выберите начинку
         </li>
       )}
     </ul>
     {constructorItems.bun ? (
-      <div className={`${styles.element} mt-4 mr-4`}>
+      <div className={clsx(styles.element, 'mt-4 mr-4')}>
         <ConstructorElement
           type="bottom"
           isLocked
@@ -67,20 +73,36 @@ export const BurgerConstructorUI = ({
       </div>
     ) : (
       <div
-        className={`${styles.noBuns} ${styles.noBunsBottom} ml-8 mb-4 mr-5 text text_type_main-default`}
+        className={clsx(
+          styles.noBuns,
+          styles.noBunsBottom,
+          'mt-4 mr-4 text text_type_main-default'
+        )}
       >
         Выберите булки
       </div>
     )}
-    <div className={`${styles.total} mt-10 mr-4`}>
-      <div className={`${styles.cost} mr-10`}>
-        <p className={`text ${styles.text} mr-2`}>{price}</p>
+    <div className={clsx(styles.total, 'mr-4')}>
+      <div className={clsx(styles.cost, 'mr-10')}>
+        <p className={clsx('text', styles.text, 'mr-2')}>{price}</p>
         <CurrencyIcon type="primary" />
       </div>
-      <Button htmlType="button" type="primary" size="large" onClick={onOrderClick}>
+      <Button
+        htmlType="button"
+        type="primary"
+        size="large"
+        onClick={onOrderClick}
+        disabled={!constructorItems.bun || orderRequest}
+      >
         Оформить заказ
       </Button>
     </div>
+
+    {error && (
+      <p role="alert" className="text text_type_main-default">
+        {error}
+      </p>
+    )}
 
     {orderRequest && (
       <Modal onClose={closeOrderModal} title={'Оформляем заказ...'}>
@@ -89,7 +111,11 @@ export const BurgerConstructorUI = ({
     )}
 
     {orderModalData && (
-      <Modal onClose={closeOrderModal} title={orderRequest ? 'Оформляем заказ...' : ''}>
+      <Modal
+        onClose={closeOrderModal}
+        title={orderRequest ? 'Оформляем заказ...' : ''}
+        variant="confirmation"
+      >
         <OrderDetailsUI orderNumber={orderModalData.number} />
       </Modal>
     )}

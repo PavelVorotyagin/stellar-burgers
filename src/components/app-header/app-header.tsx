@@ -1,8 +1,11 @@
 import { AppHeaderUI } from '@ui';
+import { useMatch } from 'react-router-dom';
+
+import { selectUser } from '@services/selectors';
+import { useSelector } from '@services/store';
 
 export const AppHeader = (): React.JSX.Element => {
-  /* TODO: Получите имя пользователя из хранилища */
-  const userName = undefined;
-
-  return <AppHeaderUI userName={userName} />;
+  const user = useSelector(selectUser);
+  const isIngredientPage = !!useMatch('/ingredients/:id');
+  return <AppHeaderUI userName={user?.name} isIngredientPage={isIngredientPage} />;
 };

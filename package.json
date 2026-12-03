@@ -6,7 +6,7 @@
   "scripts": {
     "build": "vite build",
     "commit": "cz",
-    "check": "stylelint \"./src/**/*.css\" && eslint ./src/",
+    "check": "stylelint \"./src/**/*.css\" && eslint ./src/ ./tests/",
     "e2e": "npx playwright test",
     "e2e:ui": "npx playwright test --ui",
     "deploy": "gh-pages -d dist",
@@ -22,7 +22,9 @@
     "test:storybook": "test-storybook",
     "storybook:test": "start-server-and-test storybook http://localhost:6006 test-storybook",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "test:coverage": "jest --coverage",
+    "test:types": "tsc --noEmit -p tsconfig.test.json && tsc --noEmit -p tsconfig.e2e.json"
   },
   "dependencies": {
     "@babel/runtime": "^7.28.4",

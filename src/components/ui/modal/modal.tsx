@@ -16,6 +16,7 @@ export const ModalUI = memo(function ModalUI({
   return (
     <>
       <div
+        data-testid="modal"
         className={clsx(styles.modal, {
           [styles.order]: variant === 'order',
           [styles.confirmation]: variant === 'confirmation',

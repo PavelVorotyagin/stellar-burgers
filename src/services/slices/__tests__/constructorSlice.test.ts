@@ -52,7 +52,7 @@ describe('Редьюсер burgerConstructor', () => {
 
       expect(result.bun).toEqual(action.payload);
       expect(result.ingredients).toEqual(state.ingredients);
-      expect(state.bun?._id).toBe(bun._id);
+      expect(state.bun).toEqual({ ...bun, id: 'bun-instance' });
     });
 
     test.each([filling, sauce])(
